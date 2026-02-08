@@ -1,5 +1,7 @@
+import 'package:bloc_rick/business_logic/cubit/auth_cubit.dart';
 import 'package:bloc_rick/business_logic/cubit/characters_cubit.dart';
 import 'package:bloc_rick/constant/color.dart';
+import 'package:bloc_rick/constant/strings.dart';
 import 'package:bloc_rick/data/models/character_model.dart';
 import 'package:bloc_rick/presentation/widget/character_item.dart';
 import 'package:bloc_rick/presentation/widget/character_list.dart';
@@ -98,7 +100,22 @@ class _CharactersScreenState extends State<CharactersScreen> {
                 Icons.search,
                 color: AppColor.grey,
               ),
-            )
+            ),
+          if (!isSearching)
+            IconButton(
+              onPressed: () {
+                context.read<AuthCubit>().signOut();
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  loginScreen,
+                  (route) => false,
+                );
+              },
+              icon: const Icon(
+                Icons.logout,
+                color: AppColor.grey,
+              ),
+            ),
         ],
       ),
       body: BlocBuilder<CharactersCubit, CharactersState>(

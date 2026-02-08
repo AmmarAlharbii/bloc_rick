@@ -1,4 +1,6 @@
 final baseUrl = 'https://rickandmortyapi.com/api/';
 
-const characterScreen = '/';
+const loginScreen = '/';
+const registerScreen = '/register';
+const characterScreen = '/characters';
 const characterDetailsScreen = '/characters_details';
